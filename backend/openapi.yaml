@@ -1,0 +1,199 @@
+openapi: 3.0.3
+info:
+  title: Media Finder API
+  version: '0.1.0'
+  description: API spec for the Anime & TV Series Tracker (starter subset)
+servers:
+  - url: http://localhost:4000
+paths:
+  /api/health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+  /api/search:
+    get:
+      summary: Search shows (anime/movies)
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Search results
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ShowSearchResult'
+  /auth/signup:
+    post:
+      summary: Create user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreate'
+      responses:
+        '201':
+          description: Created
+  /auth/login:
+    post:
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserLogin'
+      responses:
+        '200':
+          description: Auth tokens
+  /shows:
+    get:
+      summary: List or search shows in DB
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Shows
+  /shows/{id}:
+    get:
+      summary: Show details
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: Show object
+  /users/{id}/watchlist:
+    get:
+      summary: Get user's watchlist
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      responses:
+        '200':
+          description: Watchlist
+  /progress:
+    post:
+      summary: Mark episode watched
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProgressEntryCreate'
+      responses:
+        '201':
+          description: Created
+  /clubs:
+    post:
+      summary: Create a club
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClubCreate'
+      responses:
+        '201':
+          description: Created
+  /clubs/{id}/posts:
+    post:
+      summary: Create a post in club
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostCreate'
+      responses:
+        '201':
+          description: Created
+components:
+  schemas:
+    ShowSearchResult:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        type:
+          type: string
+        img:
+          type: string
+        desc:
+          type: string
+    UserCreate:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        name:
+          type: string
+        password:
+          type: string
+    UserLogin:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    ProgressEntryCreate:
+      type: object
+      required: [user_id, show_id, episode_number]
+      properties:
+        user_id:
+          type: integer
+        show_id:
+          type: integer
+        episode_number:
+          type: integer
+    ClubCreate:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+    PostCreate:
+      type: object
+      required: [user_id, content]
+      properties:
+        user_id:
+          type: integer
+        content:
+          type: string
+        spoiler:
+          type: boolean

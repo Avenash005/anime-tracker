@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample HTML Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <h1 class="site-title">My Media Finder</h1>
+            <div class="search-container">
+                <input id="searchInput" type="search" placeholder="Search movies or anime..." aria-label="Search" aria-autocomplete="list" aria-controls="suggestions">
+                <div id="suggestions" class="suggestions" role="listbox" aria-label="Search suggestions"></div>
+            </div>
+            <div class="api-key">
+                <input id="tmdbKeyInput" type="password" placeholder="Paste TMDB key (optional)" aria-label="TMDB API key">
+                <button id="saveApiKey">Save</button>
+            </div>
+            <div class="progress-tab">
+                <button id="openProgress" aria-controls="progressPanel" aria-expanded="false">Progress</button>
+            </div>
+            <div class="header-user-section">
+                <span id="userDisplay"></span>
+                <button id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+        <section>
+            <h2>About This Page</h2>
+            <p>
+                Media Finder is a compact, production-like demo built to showcase a modern search UI
+                with fast suggestions, thumbnail previews, and a detail view. It’s implemented with
+                plain HTML, CSS and vanilla JavaScript so it’s lightweight and easy to present or
+                deploy. The search uses the Jikan public API for anime results and optionally the
+                TMDB API for movie posters when you paste a key in the header.
+            </p>
+            <p>
+                This demo focuses on user experience, accessibility, and polish — the things
+                interviewers and reviewers notice: keyboard navigation, visual affordances,
+                responsive layout, and a clean, component-based structure that’s easy to extend.
+            </p>
+        </section>
+        <div class="filter-bar">
+            <div>
+                <span>Tags:</span>
+                <span class="tag" data-tag="action">Action</span>
+                <span class="tag" data-tag="comedy">Comedy</span>
+                <span class="tag" data-tag="drama">Drama</span>
+                <span class="tag" data-tag="fantasy">Fantasy</span>
+                <span class="tag" data-tag="sliceoflife">Slice of Life</span>
+                <span class="tag" data-tag="sports">Sports</span>
+            </div>
+            <select id="status-filter">
+                <option value="">All Status</option>
+                <option value="watching">Watching</option>
+                <option value="completed">Completed</option>
+                <option value="onhold">On Hold</option>
+                <option value="dropped">Dropped</option>
+                <option value="planned">Planned</option>
+            </select>
+            <button class="theme-switch" id="theme-switch">🌙 Theme</button>
+        </div>
+        <section id="clubs-section">
+            <h2>Clubs & Discussion Center</h2>
+            <div id="clubs-list"></div>
+            <button id="refresh-clubs">Refresh Clubs</button>
+            <div id="club-details" style="display:none">
+                <h3 id="club-name"></h3>
+                <p id="club-desc"></p>
+                <button id="join-leave-club"></button>
+                <div id="club-posts"></div>
+                <textarea id="new-post-content" placeholder="Write a post..."></textarea>
+                <button id="submit-post">Submit Post</button>
+            </div>
+        </section>
+        <section>
+            <h2>Features</h2>
+            <ul>
+                <li>Debounced live suggestions with thumbnail previews.</li>
+                <li>API-backed results (Jikan for anime; TMDB optional for movies).</li>
+                <li>Keyboard-first navigation (ArrowUp/Down, Enter, Escape).</li>
+                <li>Accessible attributes and aria-activedescendant for screen readers.</li>
+                <li>Responsive, card-based layout and a polished detail modal.</li>
+                <li>Small footprint: no frameworks required — easy to fork and deploy.</li>
+            </ul>
+            <div class="cards">
+                <article class="card">
+                    <img src="https://via.placeholder.com/360x480?text=Demon+Quest" alt="Demon Quest poster">
+                    <h3>Demon Quest</h3>
+                    <p>An atmospheric fantasy anime — fast-paced action with emotional stakes.</p>
+                </article>
+                <article class="card">
+                    <img src="https://via.placeholder.com/360x480?text=Skyline" alt="Skyline poster">
+                    <h3>Skyline</h3>
+                    <p>Indie sci-fi feature exploring isolation and discovery in deep space.</p>
+                </article>
+                <article class="card">
+                    <img src="https://via.placeholder.com/360x480?text=Studio+G" alt="Studio G poster">
+                    <h3>Studio G — Short</h3>
+                    <p>Short animated piece focusing on visual storytelling and color.</p>
+                </article>
+            </div>
+        </section>
+        <!-- Detail modal with watchlist progress tracking -->
+        <div id="detailModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+            <div class="modal-backdrop" id="modalBackdrop"></div>
+            <div class="modal-content" role="document">
+                <button class="modal-close" id="modalClose" aria-label="Close details">×</button>
+                    </div>
+                <div class="modal-body">
+                    <img id="modalPoster" src="https://via.placeholder.com/200x300?text=Poster" alt="Poster" loading="lazy">
+                    <div class="modal-meta">
+                        <h3 id="modalTitle">Title</h3>
+                        <p id="modalType">Type</p>
+                        <p id="modalDesc">Description</p>
+                        <p id="modalEpisodes"></p>
+                        
+                        <!-- Progress tracking section -->
+                        <div class="progress-section">
+                            <div class="form-group">
+                                <label for="watchStatus">Status</label>
+                                <select id="watchStatus">
+                                    <option value="Plan to Watch">Plan to Watch</option>
+                                    <option value="Watching">Watching</option>
+                                    <option value="Completed">Completed</option>
+                                    <option value="On Hold">On Hold</option>
+                                    <option value="Dropped">Dropped</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="currentEpisode">Episodes Watched</label>
+                                <div class="episode-input-group">
+                                    <input id="currentEpisode" type="number" min="0" value="0" aria-label="Current episode">
+                                    <span id="episodeDisplay">of ? episodes</span>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <div id="durationInfo"></div>
+                            </div>
+                        </div>
+                        
+                        <button id="addToWatchlistBtn" aria-label="Add to watchlist">Add to Watchlist</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </main>
+    <footer>
+        <p>&copy; 2024 Sample Page. All rights reserved.</p>
+    </footer>
+        <script src="script.js"></script>
+    <script id="initialTodos" type="application/json">[
+        {"id":1,"title":"Finalize API integration UI","description":"Add an on-page TMDB API key input so user can paste a key without editing code.","status":"completed"},
+        {"id":2,"title":"Add detail modal","description":"Show a focused modal with a larger poster and details when a suggestion is selected (looks polished for demo).","status":"completed"},
+        {"id":3,"title":"Accessibility polish","description":"Add aria-activedescendant handling, keyboard focus trap in modal, and lazy-loading images.","status":"in-progress"},
+        {"id":4,"title":"Add README and demo instructions","description":"Create `README.md` explaining features and how to test/run the page locally.","status":"completed"},
+        {"id":5,"title":"Final checks","description":"Verify files, ensure no console errors, and provide final guidance to the user for presentation.","status":"not-started"},
+        {"id":6,"title":"Edit About & Features content","description":"Polish the `About This Page` and `Features` sections to be presentation-ready and update sample cards.","status":"completed"},
+        {"id":7,"title":"Add progress tab UI","description":"Create a progress tab/panel in the app to display and toggle the current todo list during development.","status":"completed"}
+    ]</script>
+</body>
+</html>

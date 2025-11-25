@@ -1,0 +1,46 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "avenashjojo005@gmail.com",
+      "name": "as",
+      "password_hash": "$2a$10$VDzbB7pVlerl.2ztafL6..xaq2dcvNON.C81e9018Kv9ewQwuc5Ai",
+      "role": "user",
+      "created_at": "2025-11-25T04:07:04.837Z"
+    },
+    {
+      "id": 2,
+      "email": "asas",
+      "name": "as",
+      "password_hash": "$2a$10$a6109RYeh5MvGUiJp/occO4oA2E.ZTjHC.QjpHYF7Py34WWuVzU.S",
+      "role": "user",
+      "created_at": "2025-11-25T04:30:31.160Z"
+    },
+    {
+      "id": 3,
+      "email": "assa",
+      "name": "ave",
+      "password_hash": "$2a$10$LyONJpcm9lmbTf94znNHHuwfUSDXTF6rK8wjrFYRIjap9dwNZeMTO",
+      "role": "user",
+      "created_at": "2025-11-25T05:14:01.269Z"
+    },
+    {
+      "id": 4,
+      "email": "as",
+      "name": "as",
+      "password_hash": "$2a$10$XwVdcopHA1mFS0MXIysWmu1b4KVJ9KRMHmVfiPAjyXhW/8OJZJZkC",
+      "role": "user",
+      "created_at": "2025-11-25T05:24:39.622Z"
+    },
+    {
+      "id": 5,
+      "email": "ave",
+      "name": "ave",
+      "password_hash": "$2a$10$U3WdryVDJQQIZu.DSYgowOq7/yUkhwedv1fsjDN8J8S.DGvB3Ne/.",
+      "role": "user",
+      "created_at": "2025-11-25T06:06:58.999Z"
+    }
+  ],
+  "watchlists": [],
+  "progress": []
+}
